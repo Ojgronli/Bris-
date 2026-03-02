@@ -1,36 +1,107 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Bris Økonomi AS – Nettside
 
-## Getting Started
+Profesjonell nettside for Bris Økonomi AS, et godkjent regnskapsselskap i Sandefjord.
 
-First, run the development server:
+## Tech Stack
+
+- **Framework:** Next.js 15 (App Router) med TypeScript
+- **Styling:** Tailwind CSS v4 + shadcn/ui
+- **Ikoner:** Lucide React
+- **Animasjoner:** Framer Motion
+- **Skjema:** React Hook Form + Zod validering
+- **E-post:** Resend eller Nodemailer (Server Actions)
+- **CAPTCHA:** Cloudflare Turnstile
+- **SEO:** Schema.org JSON-LD, Open Graph, sitemap, robots.txt
+
+## Kom i gang
+
+### 1. Installer avhengigheter
+
+```bash
+npm install
+```
+
+### 2. Sett opp miljøvariabler
+
+```bash
+cp .env.example .env.local
+```
+
+Fyll inn verdiene i `.env.local`:
+
+| Variabel | Beskrivelse |
+|---|---|
+| `NEXT_PUBLIC_TURNSTILE_SITE_KEY` | Cloudflare Turnstile site key |
+| `TURNSTILE_SECRET_KEY` | Cloudflare Turnstile secret key |
+| `RESEND_API_KEY` | Resend API-nøkkel (anbefalt for e-post) |
+| `EMAIL_FROM` | Avsender e-postadresse |
+| `EMAIL_TO` | Mottaker e-postadresse |
+
+Alternativt kan SMTP brukes (se `.env.example`).
+
+### 3. Kjør utviklingsserver
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Åpne [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### 4. Bygg for produksjon
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm run build
+npm start
+```
 
-## Learn More
+## Deploy til Vercel
 
-To learn more about Next.js, take a look at the following resources:
+1. Push koden til et Git-repo (GitHub, GitLab, Bitbucket)
+2. Gå til [vercel.com](https://vercel.com) og importer prosjektet
+3. Legg til miljøvariablene under **Settings → Environment Variables**
+4. Deploy!
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Vercel gir automatisk HTTPS, CDN, og serverless functions.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Prosjektstruktur
 
-## Deploy on Vercel
+```
+src/
+├── app/
+│   ├── layout.tsx          # Root layout med header/footer
+│   ├── page.tsx            # Forsiden
+│   ├── tjenester/page.tsx  # Tjenester
+│   ├── om-oss/page.tsx     # Om oss
+│   ├── kontakt/
+│   │   ├── page.tsx        # Kontakt
+│   │   └── actions.ts      # Server Action for skjema
+│   ├── personvern/page.tsx # Personvernerklæring
+│   ├── not-found.tsx       # 404-side
+│   ├── sitemap.ts          # Automatisk sitemap
+│   └── robots.ts           # robots.txt
+├── components/
+│   ├── ui/                 # shadcn/ui komponenter
+│   ├── header.tsx          # Navigasjon
+│   ├── footer.tsx          # Footer
+│   ├── contact-form.tsx    # Kontaktskjema
+│   ├── motion-wrapper.tsx  # Framer Motion wrappers
+│   └── schema-org.tsx      # JSON-LD structured data
+└── lib/
+    ├── constants.ts        # Konfigurasjon og data
+    ├── schemas.ts          # Zod valideringsskjemaer
+    ├── rate-limit.ts       # Rate limiting
+    └── utils.ts            # Utility-funksjoner
+```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Sikkerhet
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- Server Actions med Zod-validering
+- Rate limiting på kontaktskjema (5 per minutt per e-post)
+- Cloudflare Turnstile CAPTCHA
+- Security headers (CSP, HSTS, X-Frame-Options m.m.)
+- Ingen klient-side hemmeligheter
+- HTTPS-only (Vercel default)
+
+## Lisens
+
+© 2026 Bris Økonomi AS. Alle rettigheter reservert.
