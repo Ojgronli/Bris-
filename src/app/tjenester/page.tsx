@@ -1,13 +1,12 @@
 import Link from "next/link";
 import type { Metadata } from "next";
 import {
+  Lightbulb,
   BookOpen,
   FileText,
   Users,
-  Zap,
   BarChart3,
   TrendingUp,
-  Rocket,
   ArrowRight,
   CheckCircle,
 } from "lucide-react";
@@ -26,13 +25,12 @@ import {
 import { siteConfig, services } from "@/lib/constants";
 
 const iconMap: Record<string, LucideIcon> = {
+  Lightbulb,
   BookOpen,
   FileText,
   Users,
-  Zap,
   BarChart3,
   TrendingUp,
-  Rocket,
 };
 
 function slugify(text: string): string {
@@ -47,55 +45,49 @@ function slugify(text: string): string {
 }
 
 const serviceBullets: Record<string, string[]> = {
-  "Bokføring & regnskapsføring": [
+  "Økonomisk rådgivning og sparring": [
+    "Strategisk rådgivning tilpasset din virksomhet",
+    "Fast samtalepartner for økonomiske beslutninger",
+    "Analyse og innsikt for vekst og effektiv drift",
+    "Tett oppfølging – tilgjengelig og engasjert",
+  ],
+  "Løpende regnskapsføring": [
     "Avstemming av bank og reskontro",
     "MVA-oppgaver og momsrapportering",
-    "Kunde- og leverandørfakturering",
     "Kontroll av bilag og dokumentasjon",
+    "Tilpassede rutiner og arbeidsdeling",
   ],
   "Årsregnskap og skattemelding": [
     "Årsregnskap i henhold til regnskapsloven",
     "Skattemelding til Skatteetaten",
-    "Påmelding til Brønnøysund",
-    "Fristovervåking og innlevering",
+    "Innsending til Brønnøysundregistrene",
+    "Fristovervåking og rettidig innlevering",
   ],
-  "Lønn, A-melding, feriepenger": [
+  "Lønn og personaløkonomi": [
     "Lønnskjøring og lønnsslipper",
     "A-melding til Skatteetaten",
     "Feriepenger og ferieavsetning",
     "Sykepenger og andre ytelser",
   ],
-  "Automatisering og integrasjoner": [
-    "Integrasjon med Tripletex, Fiken og PowerOffice",
-    "Bankavstemming og automatisk matching",
-    "Automatisk MVA-oppgjør",
-    "API-koblinger og dataflyt",
+  "Budsjett, prognose og analyse": [
+    "Årlig budsjett og budsjettkontroll",
+    "Cash flow-prognose og likviditetsstyring",
+    "Scenarioanalyse og what-if",
+    "Sammenligning av faktisk mot budsjett",
   ],
-  "Tilpasset rapportering og økonomisk rådgivning": [
+  "Effektivisering og rapportering": [
+    "Automatisering av regnskapsprosesser",
     "Skreddersydde rapporter og dashboards",
     "KPI-analyser og nøkkeltall",
-    "Økonomisk analyse og sparring",
     "Månedlig eller kvartalsvis oppfølging",
-  ],
-  "Budsjett og prognose": [
-    "Årlig budsjett og budsjettkontroll",
-    "Cash flow-prognose",
-    "Scenarioanalyse og what-if",
-    "Sammenligning av faktisk vs. budsjett",
-  ],
-  "Oppstart av selskap og regnskapsrådgivning": [
-    "Valg av selskapsform (AS, ENK, etc.)",
-    "Registrering i Brønnøysund",
-    "Første årsregnskap og oppsett",
-    "Etablering av regnskapsrutiner fra dag én",
   ],
 };
 
 const faqItems = [
   {
-    question: "Hvilke regnskapstjenester tilbyr Bris Økonomi?",
+    question: "Hvilke tjenester tilbyr Bris Økonomi?",
     answer:
-      "Vi tilbyr bokføring, årsregnskap, skattemelding, lønn og A-melding, automatisering, tilpasset rapportering, budsjett og prognose, samt veiledning ved oppstart av selskap. Alle tjenestene tilpasses virksomhetens størrelse og behov.",
+      "Vi tilbyr økonomisk rådgivning, løpende regnskapsføring, årsregnskap og skattemelding, lønnsadministrasjon, budsjett og prognose, samt effektivisering og tilpasset rapportering. Alle tjenestene tilpasses virksomhetens størrelse og behov.",
   },
   {
     question: "Kan dere overta regnskapet fra vår nåværende regnskapsfører?",
@@ -103,16 +95,16 @@ const faqItems = [
       "Ja, vi har god erfaring med overgang fra andre regnskapsførere. Vi tar oss av hele prosessen – fra å hente historiske data til å etablere nye rutiner som passer deres virksomhet. Ta gjerne kontakt for en uforpliktende prat.",
   },
   {
-    question: "Hvilke regnskapssystemer jobber dere med?",
+    question: "Hva skiller Bris Økonomi fra andre regnskapsførere?",
     answer:
-      "Vi jobber med Tripletex, Fiken, PowerOffice og andre systemer. Vi hjelper dere med å velge og implementere det systemet som passer best for deres virksomhet, og sørger for integrasjoner som effektiviserer arbeidsflyten.",
+      "Vi er genuint opptatt av deres virksomhet og ønsker å være en naturlig samtalepartner – ikke bare en som fører tall. Med fokus på økonomisk rådgivning, tilpasset rapportering og tett samhandling gjør vi økonomistyring mer relevant og mindre tidkrevende.",
   },
 ];
 
 export const metadata: Metadata = {
-  title: "Tjenester – Regnskap, lønn og rådgivning",
+  title: "Tjenester – Økonomisk rådgivning og regnskap",
   description:
-    "Se våre tjenester innen regnskap, lønn, skattemelding, automatisering og økonomisk rådgivning. Bris Økonomi AS i Sandefjord.",
+    "Økonomisk rådgivning, regnskap, lønn og tilpasset rapportering for små og mellomstore bedrifter. Bris Økonomi AS i Sandefjord – din økonomiske medvind.",
   alternates: { canonical: `${siteConfig.url}/tjenester` },
 };
 
@@ -129,14 +121,15 @@ export default function TjenesterPage() {
 
       {/* Hero Section */}
       <section className="bg-bris-deep py-16 text-white md:py-20">
-        <div className="container mx-auto px-4">
+        <div className="mx-auto w-full max-w-7xl px-6">
           <MotionWrapper className="text-center">
             <h1 className="mb-4 text-3xl font-bold tracking-tight sm:text-4xl md:text-5xl">
-              Våre tjenester
+              Bris Økonomi AS – din økonomiske medvind
             </h1>
             <p className="mx-auto max-w-2xl text-lg text-slate-300">
-              Vi tilbyr et bredt spekter av regnskaps- og rådgivningstjenester tilpasset
-              små og mellomstore bedrifter.
+              Vi er et godkjent regnskapsselskap med fokus på oversikt, enkelhet og
+              trygghet. Sammen finner vi rutiner som passer – slik at dere kan fokusere
+              på kjernevirksomheten.
             </p>
           </MotionWrapper>
         </div>
@@ -144,7 +137,7 @@ export default function TjenesterPage() {
 
       {/* Services Grid */}
       <section className="bg-bris-light py-20">
-        <div className="container mx-auto px-4">
+        <div className="mx-auto w-full max-w-7xl px-6">
           <StaggerContainer className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
             {services.map((service) => {
               const IconComponent = iconMap[service.icon];
@@ -199,7 +192,7 @@ export default function TjenesterPage() {
 
       {/* How We Work */}
       <section className="py-20">
-        <div className="container mx-auto px-4">
+        <div className="mx-auto w-full max-w-7xl px-6">
           <MotionWrapper className="mb-16 text-center">
             <h2 className="mb-4 text-3xl font-bold text-bris-deep sm:text-4xl">
               Slik jobber vi
@@ -247,7 +240,7 @@ export default function TjenesterPage() {
 
       {/* CTA Section */}
       <section className="bg-bris-blue py-20">
-        <div className="container mx-auto px-4">
+        <div className="mx-auto w-full max-w-7xl px-6">
           <MotionWrapper className="text-center">
             <h2 className="mb-6 text-3xl font-bold text-white sm:text-4xl">
               Klar for å komme i gang?

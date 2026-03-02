@@ -32,7 +32,7 @@ export default function KontaktPage() {
 
       {/* Hero Section */}
       <section className="bg-bris-deep py-12 text-white md:py-16">
-        <div className="container mx-auto px-4">
+        <div className="mx-auto w-full max-w-7xl px-6">
           <MotionWrapper>
             <h1 className="mb-3 text-3xl font-bold tracking-tight sm:text-4xl">
               Kontakt oss
@@ -47,7 +47,7 @@ export default function KontaktPage() {
 
       {/* Two-column layout: ContactForm + Contact info */}
       <section className="py-16 md:py-20">
-        <div className="container mx-auto px-4">
+        <div className="mx-auto w-full max-w-7xl px-6">
           <div className="grid gap-12 lg:grid-cols-[1fr,400px] lg:gap-16">
             {/* Left: ContactForm */}
             <MotionWrapper>
@@ -115,7 +115,7 @@ export default function KontaktPage() {
 
       {/* Book møte section */}
       <section id="book-mote" className="bg-bris-light py-16 md:py-20">
-        <div className="container mx-auto px-4">
+        <div className="mx-auto w-full max-w-7xl px-6">
           <MotionWrapper className="max-w-2xl">
             <h2 className="mb-4 text-3xl font-bold text-bris-deep sm:text-4xl">
               Book et møte
@@ -133,7 +133,7 @@ export default function KontaktPage() {
 
       {/* Newsletter section */}
       <section className="py-16 md:py-20">
-        <div className="container mx-auto px-4">
+        <div className="mx-auto w-full max-w-7xl px-6">
           <MotionWrapper className="mx-auto max-w-xl text-center">
             <h2 className="mb-4 text-3xl font-bold text-bris-deep sm:text-4xl">
               Nyhetsbrev

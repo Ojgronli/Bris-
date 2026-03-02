@@ -1,6 +1,7 @@
 import Link from "next/link";
-import { Mail, Phone, MapPin, Wind } from "lucide-react";
+import { Mail, Phone, MapPin } from "lucide-react";
 import { siteConfig, navLinks, services } from "@/lib/constants";
+import { Logo } from "@/components/logo";
 
 function slugify(text: string): string {
   return text
@@ -21,17 +22,11 @@ const serviceLinks = services.map((s) => ({
 export function Footer() {
   return (
     <footer className="bg-bris-deep text-white">
-      <div className="container px-4 py-12">
+      <div className="mx-auto w-full max-w-7xl px-6 py-12">
         <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
           {/* Company */}
           <div className="space-y-4">
-            <Link href="/" className="inline-flex items-center gap-1.5">
-              <Wind className="size-5 text-bris-green" aria-hidden />
-              <span className="text-lg font-semibold">
-                <span className="text-bris-blue">Bris</span>
-                <span className="text-white"> Økonomi</span>
-              </span>
-            </Link>
+            <Logo variant="dark" />
             <p className="text-sm text-white/80">{siteConfig.description}</p>
             <p className="text-xs text-white/60">Org.nr. {siteConfig.orgNr}</p>
           </div>

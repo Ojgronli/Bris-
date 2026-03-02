@@ -22,7 +22,7 @@ export default function PersonvernPage() {
 
       {/* Hero Section */}
       <section className="bg-bris-deep py-12 text-white">
-        <div className="container mx-auto px-4">
+        <div className="mx-auto w-full max-w-7xl px-6">
           <h1 className="text-3xl font-bold tracking-tight sm:text-4xl">
             Personvernerklæring
           </h1>
@@ -32,7 +32,7 @@ export default function PersonvernPage() {
 
       {/* Content */}
       <section className="py-16">
-        <div className="container mx-auto max-w-3xl px-4">
+        <div className="mx-auto w-full max-w-3xl px-6">
           <div className="space-y-10 text-bris-deep">
             <section>
               <h2 className="mb-4 text-xl font-semibold text-bris-deep">

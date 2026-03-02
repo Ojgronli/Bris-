@@ -29,17 +29,23 @@ export const siteConfig = {
 } as const;
 
 export const navLinks = [
-  { href: "/", label: "Hjem" },
-  { href: "/tjenester", label: "Tjenester" },
-  { href: "/om-oss", label: "Om oss" },
-  { href: "/kontakt", label: "Kontakt" },
+  { href: "/#velkommen", label: "Velkommen" },
+  { href: "/#tjenester", label: "Tjenester" },
+  { href: "/#hvorfor-bris", label: "Hvorfor Bris" },
+  { href: "/#kontakt", label: "Kontakt" },
 ] as const;
 
 export const services = [
   {
-    title: "Bokføring & regnskapsføring",
+    title: "Økonomisk rådgivning og sparring",
     description:
-      "Løpende bokføring og regnskapsføring tilpasset din virksomhet. Vi sørger for at alt er korrekt og oppdatert, slik at du har full kontroll.",
+      "Vi er din naturlige samtalepartner – genuint opptatt av virksomheten din og hvordan vi kan bidra til vekst og effektiv drift. Sammen tar vi bedre beslutninger.",
+    icon: "Lightbulb" as const,
+  },
+  {
+    title: "Løpende regnskapsføring",
+    description:
+      "Korrekt og oppdatert bokføring tilpasset deres virksomhet. Vi finner rutiner og en arbeidsdeling som passer – slik at dere kan fokusere på kjernevirksomheten.",
     icon: "BookOpen" as const,
   },
   {
@@ -49,33 +55,21 @@ export const services = [
     icon: "FileText" as const,
   },
   {
-    title: "Lønn, A-melding, feriepenger",
+    title: "Lønn og personaløkonomi",
     description:
-      "Komplett lønnsadministrasjon inkludert A-melding til Skatteetaten, feriepenger, sykepenger og andre ytelser.",
+      "Komplett lønnsadministrasjon inkludert A-melding, feriepenger, sykepenger og andre ytelser – trygt og korrekt levert.",
     icon: "Users" as const,
   },
   {
-    title: "Automatisering og integrasjoner",
+    title: "Budsjett, prognose og analyse",
     description:
-      "Vi hjelper deg med å automatisere regnskapsprosesser gjennom integrasjoner med Tripletex, Fiken, PowerOffice og andre systemer.",
-    icon: "Zap" as const,
-  },
-  {
-    title: "Tilpasset rapportering og økonomisk rådgivning",
-    description:
-      "Skreddersydde rapporter og analyser som gir deg innsikt i virksomhetens økonomi. Vi er din sparringspartner for bedre beslutninger.",
+      "Vi gir deg full oversikt over økonomien gjennom budsjetter, prognoser og analyser som legger grunnlaget for strategiske valg.",
     icon: "BarChart3" as const,
   },
   {
-    title: "Budsjett og prognose",
+    title: "Effektivisering og rapportering",
     description:
-      "Vi hjelper deg med å lage budsjetter og prognoser som gir deg kontroll over fremtiden og grunnlag for strategiske valg.",
+      "Med automatisering, tilpasset rapportering og tett samhandling gjør vi økonomistyring både mer relevant og mindre tidkrevende.",
     icon: "TrendingUp" as const,
-  },
-  {
-    title: "Oppstart av selskap og regnskapsrådgivning",
-    description:
-      "Veiledning og bistand ved oppstart av nytt selskap – fra valg av selskapsform til etablering av gode rutiner fra dag én.",
-    icon: "Rocket" as const,
   },
 ] as const;

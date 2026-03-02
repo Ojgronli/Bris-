@@ -30,7 +30,7 @@ export default function OmOssPage() {
 
       {/* Hero Section */}
       <section className="bg-bris-deep py-12 text-white md:py-16">
-        <div className="container mx-auto px-4">
+        <div className="mx-auto w-full max-w-7xl px-6">
           <MotionWrapper>
             <h1 className="mb-3 text-3xl font-bold tracking-tight sm:text-4xl">
               Om Bris Økonomi
@@ -45,7 +45,7 @@ export default function OmOssPage() {
 
       {/* Main Content Section */}
       <section className="py-16 md:py-20">
-        <div className="container mx-auto px-4">
+        <div className="mx-auto w-full max-w-7xl px-6">
           <div className="grid gap-12 lg:grid-cols-[1fr,340px] lg:gap-16">
             {/* Left column: Main text */}
             <MotionWrapper className="space-y-6">
@@ -130,7 +130,7 @@ export default function OmOssPage() {
 
       {/* Values Section */}
       <section className="bg-bris-light py-16 md:py-20">
-        <div className="container mx-auto px-4">
+        <div className="mx-auto w-full max-w-7xl px-6">
           <MotionWrapper className="mb-12 text-center">
             <h2 className="text-3xl font-bold text-bris-deep sm:text-4xl">
               Våre verdier
@@ -191,7 +191,7 @@ export default function OmOssPage() {
 
       {/* CTA Section */}
       <section className="bg-bris-blue py-16">
-        <div className="container mx-auto px-4">
+        <div className="mx-auto w-full max-w-7xl px-6">
           <MotionWrapper className="text-center">
             <h2 className="mb-4 text-3xl font-bold text-white sm:text-4xl">
               La oss ta en prat

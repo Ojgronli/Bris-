@@ -2,8 +2,7 @@
 
 import { useState, useEffect } from "react";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
-import { Wind, Menu } from "lucide-react";
+import { Menu } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
   Sheet,
@@ -15,9 +14,9 @@ import {
 } from "@/components/ui/sheet";
 import { navLinks } from "@/lib/constants";
 import { cn } from "@/lib/utils";
+import { Logo } from "@/components/logo";
 
 export function Header() {
-  const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
 
@@ -35,47 +34,25 @@ export function Header() {
         scrolled && "shadow-sm"
       )}
     >
-      <div className="container flex h-16 items-center justify-between gap-4 px-4">
+      <div className="mx-auto flex h-16 w-full max-w-7xl items-center justify-between gap-4 px-6">
         {/* Logo */}
-        <Link href="/" className="flex items-center gap-1.5">
-          <Wind className="size-5 text-bris-green" aria-hidden />
-          <span className="text-lg font-semibold tracking-tight">
-            <span className="text-bris-blue">Bris</span>
-            <span className="text-bris-deep"> Økonomi</span>
-          </span>
-        </Link>
+        <Logo variant="light" />
 
         {/* Desktop nav */}
         <nav className="hidden items-center gap-1 md:flex" aria-label="Hovednavigasjon">
-          {navLinks.map(({ href, label }) => {
-            const isActive = pathname === href || (href !== "/" && pathname.startsWith(href));
-            return (
-              <Link
-                key={href}
-                href={href}
-                className={cn(
-                  "rounded-md px-3 py-2 text-sm font-medium transition-colors",
-                  isActive
-                    ? "bg-bris-light text-bris-deep"
-                    : "text-bris-gray hover:bg-bris-light hover:text-bris-deep"
-                )}
-              >
-                {label}
-              </Link>
-            );
-          })}
+          {navLinks.map(({ href, label }) => (
+            <Link
+              key={href}
+              href={href}
+              className="rounded-md px-3 py-2 text-sm font-medium text-bris-gray transition-colors hover:bg-bris-light hover:text-bris-deep"
+            >
+              {label}
+            </Link>
+          ))}
         </nav>
 
-        {/* CTA + Mobile menu */}
+        {/* Mobile menu */}
         <div className="flex items-center gap-2">
-          <Button
-            asChild
-            size="sm"
-            className="hidden bg-bris-green text-white hover:bg-bris-green/90 md:inline-flex"
-          >
-            <Link href="/kontakt#book-mote">Book møte</Link>
-          </Button>
-
           <Sheet open={mobileOpen} onOpenChange={setMobileOpen}>
             <SheetTrigger asChild>
               <Button variant="ghost" size="icon" className="md:hidden" aria-label="Åpne meny">
@@ -90,35 +67,16 @@ export function Header() {
                 </SheetDescription>
               </SheetHeader>
               <nav className="flex flex-col gap-1 pt-4" aria-label="Mobilnavigasjon">
-                {navLinks.map(({ href, label }) => {
-                  const isActive = pathname === href || (href !== "/" && pathname.startsWith(href));
-                  return (
-                    <Link
-                      key={href}
-                      href={href}
-                      onClick={() => setMobileOpen(false)}
-                      className={cn(
-                        "rounded-md px-3 py-2.5 text-sm font-medium transition-colors",
-                        isActive
-                          ? "bg-bris-light text-bris-deep"
-                          : "text-bris-gray hover:bg-bris-light hover:text-bris-deep"
-                      )}
-                    >
-                      {label}
-                    </Link>
-                  );
-                })}
-                <div className="mt-4 border-t border-border pt-4">
-                  <Button
-                    asChild
-                    size="sm"
-                    className="w-full bg-bris-green text-white hover:bg-bris-green/90"
+                {navLinks.map(({ href, label }) => (
+                  <Link
+                    key={href}
+                    href={href}
+                    onClick={() => setMobileOpen(false)}
+                    className="rounded-md px-3 py-2.5 text-sm font-medium text-bris-gray transition-colors hover:bg-bris-light hover:text-bris-deep"
                   >
-                    <Link href="/kontakt#book-mote" onClick={() => setMobileOpen(false)}>
-                      Book møte
-                    </Link>
-                  </Button>
-                </div>
+                    {label}
+                  </Link>
+                ))}
               </nav>
             </SheetContent>
           </Sheet>
